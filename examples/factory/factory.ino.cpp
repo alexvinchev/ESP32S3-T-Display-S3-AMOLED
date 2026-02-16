@@ -10,7 +10,7 @@
 #include "factory_gui.h"
 #include "zones.h"
 #include <HTTPClient.h>
-#include <WiFiClientSecure.h>
+#include <WiFiClient.h>
 
 #if ARDUINO_USB_CDC_ON_BOOT != 1
 #warning "If you need to monitor printed data, be sure to set USB CDC On boot to ENABLE, otherwise you will not see any data in the serial monitor"
@@ -264,12 +264,12 @@ void timeavailable(struct timeval *t)
     WiFi.disconnect();
 }
 
-WiFiClientSecure client;
+WiFiClient client;
 
 void setTimezone()
 {
     String timezone;
-    client.setCACert(rootCACertificate);
+    //client.setCACert(rootCACertificate);
     HTTPClient https;
     if (https.begin(client, GET_TIMEZONE_API)) {
         int httpCode = https.GET();

@@ -1,6 +1,7 @@
 #include "factory_gui.h"
 #include "Arduino.h"
 #include "lvgl.h"
+#include "esp_chip_info.h"
 
 LV_FONT_DECLARE(font_alibaba);
 LV_IMG_DECLARE(lilygo1_gif);
